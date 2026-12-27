@@ -18,6 +18,7 @@
 #  You should have received a copy of the GNU General Public License
 #  along with EBT Weather.  If not, see <http://www.gnu.org/licenses/>.
 
+dest="$1"
 pushd "../.."
 
 os="linux"
@@ -30,13 +31,9 @@ dotnet publish -c Release --os "$os" --self-contained false -f net10.0 --arch "$
 cp "./Assets/app_icon.png" "./bin/Release/net10.0/$os-$arch/publish"
 cp "./log4net.config.linux" "./bin/Release/net10.0/$os-$arch/publish/log4net.config"
 
-dest="/media/eric/Large Disk/Temp/EBTWeather"
-
-if [ ! -d "$dest" ]; then
-    mkdir "$dest"
-fi
-
 chmod +x "./bin/Release/net10.0/$os-$arch/EBTWeather"
+
+cp -r "./bin/Release/net10.0/$os-$arch/publish" "$dest/EBTWeather-$os-$arch"
 
 cd "./bin/Release/net10.0/$os-$arch/publish"
 tar -czvf "$dest/EBTWeather-linux-x64.tar.gz" -- *

@@ -31,8 +31,8 @@
         WindowStartupLocation="CenterOwner"
         Width="650"
         MinWidth="650"
-        Height="800"
-        MinHeight="800"
+        Height="600"
+        MinHeight="600"
 >
     <Grid
         RowDefinitions="Auto,*,Auto,Auto"

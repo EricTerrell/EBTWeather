@@ -27,16 +27,18 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:converters="clr-namespace:EBTWeather.Avalonia.Converters"
         xmlns:misc="clr-namespace:EBTWeather.Avalonia.Misc"
-        mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="765"
+        mc:Ignorable="d" d:DesignWidth="1300" d:DesignHeight="650"
         x:Class="EBTWeather.Avalonia.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         x:CompileBindings="False"
         Icon="/Assets/app_icon.ico"
         Title="EBT Weather"
-        Width="1400"
+        Width="1300"
         MinWidth="400"
-        Height="765"
-        MinHeight="250">
+        Height="650"
+        MinHeight="250"
+        WindowStartupLocation="CenterScreen"
+        >
     <Design.DataContext>
         <vm:MainWindowViewModel />
     </Design.DataContext>
