@@ -23,7 +23,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:EBTWeather.Avalonia.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="650" d:DesignHeight="800"
         x:Class="EBTWeather.Avalonia.Views.LicenseTermsDialog"
         x:DataType="vm:LicenseTermsDialogViewModel"
         Title="EBT Weather License Terms"
@@ -31,8 +31,8 @@
         WindowStartupLocation="CenterOwner"
         Width="650"
         MinWidth="650"
-        Height="600"
-        MinHeight="600"
+        Height="800"
+        MinHeight="800"
 >
     <Grid
         RowDefinitions="Auto,*,Auto,Auto"
