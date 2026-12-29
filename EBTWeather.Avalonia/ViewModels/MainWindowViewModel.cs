@@ -212,7 +212,7 @@ public partial class MainWindowViewModel : ViewModelBase
         window.Close();
     }
 
-    public async Task StartTimer()
+    public void StartTimer()
     {
         Log.Info("StartTimer");
 
@@ -234,7 +234,8 @@ public partial class MainWindowViewModel : ViewModelBase
         };
 
         _timer.Start();
-        await UpdateWeatherData();
+        
+        Task.Run(() => UpdateWeatherData());
     }
 
     private async Task CheckForUpdates()

@@ -97,7 +97,7 @@ public partial class App : Application
     {
         Log.Info("OnStartup");
 
-        Task.Run(() => MainWindowViewModel.StartTimer());
+        MainWindowViewModel.StartTimer();
     }
 
     private void OnShutdown()
