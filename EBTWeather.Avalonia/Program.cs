@@ -52,10 +52,24 @@ sealed class Program
     }
 
     // Avalonia configuration, don't remove; also used by visual designer.
-    public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
+    private static AppBuilder BuildAvaloniaApp()
+    {
+        var builder = AppBuilder.Configure<App>();
+
+        builder
             .UsePlatformDetect()
             .LogToTrace(LogEventLevel.Verbose)
             .WithInterFont()
             .LogToTrace();
+
+        if (OperatingSystem.IsLinux() && 
+            !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
+        {
+            Log.Info("Using Wayland");
+
+            builder.UseWayland();
+        }
+
+        return builder;
+    }
 }
